@@ -532,7 +532,7 @@ function viewDashboard(){
     '<div class="card stat"><div class="lbl"><span class="ico" style="background:rgba(248,113,113,.13)">📉</span>'+esc(t("mExpenses"))+'</div><div class="val neg">'+fmt(mt.exp)+"</div></div>"+
     '<div class="card stat"><div class="lbl"><span class="ico" style="background:rgba(96,165,250,.13)">⚖️</span>'+esc(t("mNet"))+'</div><div class="val '+(mt.inc-mt.exp<0?"neg":"pos")+'">'+fmt(mt.inc-mt.exp)+"</div></div>"+
   "</div>"+
-  '<div class="card" style="margin-top:14px"><h3>💳 '+esc(t("accounts"))+"</h3>"+
+  '<div class="card" style="margin-top:14px"><h3>💳 '+esc(t("accounts"))+'<span style="flex:1"></span><button class="btn btn-gold" onclick="A.openAccForm()">＋ '+esc(t("addAccount"))+"</button></h3>"+
     (DB.accounts.length?'<div class="accounts-row">'+accs+"</div>":'<div class="empty"><div class="big">💳</div>'+esc(t("needAccount"))+'<div style="margin-top:12px"><button class="btn btn-primary" onclick="A.openAccForm()">＋ '+esc(t("addAccount"))+"</button></div></div>")+
   "</div>"+
   '<div class="card" style="margin-top:14px"><h3>📊 '+esc(t("monthlyCmp"))+'</h3><canvas id="cmpChart" class="chart"></canvas></div>'+
@@ -580,7 +580,7 @@ function viewAccounts(){
       '<div class="abal '+(b<0?"neg":"")+'">'+fmt(b)+"</div>"+
       '<div class="actions"><button class="btn" onclick="A.openAccForm('+a.id+')">✏️ '+esc(t("edit"))+'</button><button class="btn btn-danger" onclick="A.delAcc('+a.id+')">🗑️ '+esc(t("delete"))+"</button></div></div>";
   }).join("");
-  return (DB.accounts.length?'<div class="card" style="margin-bottom:14px"><div style="color:var(--muted);font-size:12.5px">'+esc(t("totalBalance"))+'</div><div style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px">'+fmt(totalBalance())+"</div></div>"+
+  return (DB.accounts.length?'<div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div style="color:var(--muted);font-size:12.5px">'+esc(t("totalBalance"))+'</div><div style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px">'+fmt(totalBalance())+'</div></div><button class="btn btn-gold" onclick="A.openAccForm()">＋ '+esc(t("addAccount"))+"</button></div>"+
     '<div class="accounts-row">'+cards+"</div>"
     :'<div class="card"><div class="empty"><div class="big">💳</div>'+esc(t("needAccount"))+'<div style="margin-top:12px"><button class="btn btn-primary" onclick="A.openAccForm()">＋ '+esc(t("addAccount"))+"</button></div></div></div>");
 }
